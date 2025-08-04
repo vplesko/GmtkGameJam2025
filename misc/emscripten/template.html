@@ -1,0 +1,20 @@
+<!doctypehtml>
+<html lang=en-us>
+    <head>
+        <meta charset=utf-8>
+        <meta content="text/html; charset=utf-8"http-equiv=Content-Type>
+    </head>
+    <body>
+        <canvas id=canvas oncontextmenu=event.preventDefault()></canvas>
+        <script>
+            var canvasElement = document.getElementById("canvas");
+            canvasElement.addEventListener("webglcontextlost", (e => {
+                alert("WebGL context lost. You will need to reload the page."), e.preventDefault()
+            }), !1);
+            var Module = {
+                canvas: canvasElement,
+            };
+        </script>
+        {{{ SCRIPT }}}
+    </body>
+</html>
